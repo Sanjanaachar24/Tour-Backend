@@ -1,8 +1,9 @@
-  <a href="https://docs.google.com/document/d/144co9yDRkcmQIlzcOYuUG-_2vi0Y3yRyDH8-a75mLT0/edit?tab=t.0">View Documentation</a>
- ·
- <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
- ·
- <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+
+<a href="https://docs.google.com/document/d/144co9yDRkcmQIlzcOYuUG-_2vi0Y3yRyDH8-a75mLT0/edit?tab=t.0">View Documentation</a>
+·
+<a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+·
+<a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -67,7 +68,7 @@ A platform to streamline tour management for administrators and provide customer
 - Real-time dashboard for monitoring sales, bookings, and tour availability.
 
 #### **5. Payment and Transactions**
-- Secure payment handling with Stripe.
+- Secure payment handling with Razorpay.
 
 #### **6. API and Logging**
 - Swagger for interactive API documentation.
@@ -108,7 +109,7 @@ A platform to streamline tour management for administrators and provide customer
 * [![Cloudinary][Cloudinary.io]][Cloudinary-url]
 
 #### Payment Gateway
-* [![Stripe][Stripe.dev]][Stripe-url]
+* [![Razorpay][Razorpay.dev]][Razorpay-url]
 
 #### Version Control System
 * [![Git][Git.io]][Git-url]
@@ -153,8 +154,8 @@ A platform to streamline tour management for administrators and provide customer
 [Cloudinary.io]: https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white
 [Cloudinary-url]: https://cloudinary.com/
 
-[Stripe.dev]: https://img.shields.io/badge/Stripe-008CDD?style=for-the-badge&logo=stripe&logoColor=white
-[Stripe-url]: https://stripe.com/
+[Razorpay.dev]: https://img.shields.io/badge/Razorpay-008CDD?style=for-the-badge&logo=Razorpay&logoColor=white
+[Razorpay-url]: https://razorpay.com/
 
 [Git.io]: https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white
 [Git-url]: https://git-scm.com/
@@ -175,7 +176,7 @@ A platform to streamline tour management for administrators and provide customer
 | - hibernate-validator | - jjwt-jackson |
 | - lombok | - spring-boot-starter-oauth2-client |
 | - spring-boot-starter-logging | - cloudinary-http5 |
-| - springdoc-openapi-starter-webmvc-ui | - stripe-java |
+| - springdoc-openapi-starter-webmvc-ui | - razorpay-java |
 | - spring-boot-devtools | - spring-boot-starter-test |
 
 ## Installation
@@ -199,7 +200,7 @@ cd tours-and-travels-backend
 
 ### 2. Configure the Application
 - Navigate to `src/main/resources/application.properties`.
-- Update the database, cloudinary, stripe, outh2 configuration.
+- Update the database, cloudinary, Razorpay, outh2 configuration.
 
 #### PostgreSQL Configuration
 ```
@@ -245,18 +246,28 @@ cloudinary.api-key= your_api-key
 cloudinary.api-secret= your_api-secret
 ```
 
-#### Stripe Configuration
+#### Razorpay Configuration
+
 Steps to Generate Keys and Credentials:
+
 1. **Create Account**:
-   Sign up or log in at Stripe.
+   Sign up or log in at [Razorpay](https://razorpay.com/).
+
 2. **Retrieve Credentials**:
-   Go to Developers > API Keys and copy the following:
-   - Secret Key (server-side)
-   - Publishable Key (client-side)
+   Go to **Account & Settings > API Keys** in the Razorpay Dashboard and generate your API keys.
+
+   Copy the following credentials:
+   - **Key ID**: Used to identify your Razorpay account.
+   - **Key Secret**: Used for server-side authentication. Keep it confidential.
+
+Add your Razorpay credentials to `application.properties` using the property names configured in your backend application:
+
 ```
-stripe.secret.key= your_secret-key
-stripe.publishable.key= your_publishable-key
+razorpay.key.id= your_key_id
+razorpay.key.secret= your_key_secret
 ```
+
+**Important:** The property names above are example names. Make sure they match the names used in your backend code. Never expose your Key Secret in frontend code or commit real credentials to GitHub.
 
 ### 3. Run the Application
 - In IntelliJ, navigate to the ToursAndTravelsApplication class.
@@ -286,4 +297,4 @@ http://localhost:8080/swagger-ui/index.html#/
 
 ## Postman APIs
 Open Postman and test the APIs.
-https://teluskotoursproject.postman.co/workspace/27b211b1-7de4-4207-ab26-f61659e3da96/documentation/33063124-66e92c37-6eb2-4bdd-80cd-927289b0d746
+https://teluskotoursproject.postman.co/workspace/27b211b1-7de4-4207-ab26-f61659e3da96/documentation/33063124-6eb2-4bdd-80cd-927289b0d746
